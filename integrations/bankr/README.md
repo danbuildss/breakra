@@ -115,8 +115,8 @@ Breakra is deterministic: the same contracts always give the same `analysis_id`,
 
 | Change | Verdict | Bump | Finding | `analysis_id` |
 |---|---|---|---|---|
-| 1. `POST /orders` removed | `block` | `major` | breaking: Operation POST /orders was removed. Callers of it will receive errors. Fix: Find and replace all calls to POST /orders. | `sha256:fa72eedb24d6144a0111e2d61424d56d18c65aa51952aabe436d0ae16463c51f` |
-| 2. `GET /customers` added | `safe` | `minor` | none that may break callers (New operation GET /customers.) | `sha256:83254adf239de1a53f3afbd6408648aa70f25cfe4dd5c1cb52901db8983ffecc` |
+| 1. `POST /orders` removed | `block` | `major` | breaking: Operation POST /orders was removed. Callers of it will receive errors. Fix: Find and replace all calls to POST /orders. | `sha256:2ebea6a4c575e10c277941468eb494b479720fc7da8f92b5d1030ca10b0a86ab` |
+| 2. `GET /customers` added | `safe` | `minor` | none that may break callers (New operation GET /customers.) | `sha256:9eb4880eedc16bf4056a1933e90488363d87b4f826470aba02ef45910db66332` |
 
 A matching `analysis_id` proves the answer came from a real Breakra call on exactly these contracts.
 
@@ -124,9 +124,9 @@ A matching `analysis_id` proves the answer came from a real Breakra call on exac
 
 ```bash
 git clone --depth 1 https://github.com/danbuildss/breakra && cd breakra/integrations/fixtures
-npx -y breakra@0.4.0 check breaking/before.yaml breaking/after.yaml   # verdict: block, exit 1
-npx -y breakra@0.4.0 check safe/before.yaml safe/after.yaml           # verdict: safe, exit 0
-npx -y breakra@0.4.0 check breaking/before.yaml breaking/after.yaml --json | grep analysis_id
+npx -y breakra@0.4.1 check breaking/before.yaml breaking/after.yaml   # verdict: block, exit 1
+npx -y breakra@0.4.1 check safe/before.yaml safe/after.yaml           # verdict: safe, exit 0
+npx -y breakra@0.4.1 check breaking/before.yaml breaking/after.yaml --json | grep analysis_id
 ```
 
 ## Files

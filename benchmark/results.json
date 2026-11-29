@@ -1,5 +1,5 @@
 {
-  "engine_version": "0.3.0",
+  "engine_version": "0.3.1",
   "rule_set_version": "0.3.0",
   "rule": "per version pair, an evenly spaced sample of up to 25 changed paths (sorted; a path counts as changed if it or any schema it references changed) that fit the request limits; paths over the limits are counted, not hidden",
   "real": {
@@ -27,7 +27,7 @@
           "request.constraint_narrowed": 1,
           "response.enum_value_added": 1
         },
-        "analysis_id": "sha256:55a714b39b9d990191fb68442af0d83914417cfb50ba0df9b2c9625bb474684e",
+        "analysis_id": "sha256:255453e9f3dac2ded2d52b049e5bd03e5e9f25bc0242b866f1839490573e4666",
         "input_hashes": {
           "before": "sha256:ee14ca2655260d0b94cd62bc43766015489f743755c0a54a52b482286656455c",
           "after": "sha256:e3e62b95fb59805609a2d6c53dccc64dde3c377ca3439837365e907a8d088f08"
@@ -46,9 +46,9 @@
         "summary": {
           "total_changes": 47,
           "breaking": 0,
-          "potentially_breaking": 6,
+          "potentially_breaking": 4,
           "unknown": 0,
-          "compatible": 29,
+          "compatible": 25,
           "non_contract": 18
         },
         "top_rules": {
@@ -56,7 +56,7 @@
           "request.enum_introduced": 1,
           "response.property_became_optional": 1
         },
-        "analysis_id": "sha256:946335b1581d4b2716a24354c6df66fc4b7d9ed830e0226049704498909f82f0",
+        "analysis_id": "sha256:604901c179c66fea24ac5faf2ad1a425c32f31a2e247a2b0aa8247ff7a8300d9",
         "input_hashes": {
           "before": "sha256:3b47657d799941a520d9c63c54b8689e1b82b8465b88493abd2cdd80825bcb46",
           "after": "sha256:1c85b8f24aa711501dcea03cbb4a9dab9b8c194cfee744fc726e120622fcee17"
@@ -84,7 +84,7 @@
           "response.enum_value_added": 4,
           "operation.operation_id_changed": 2
         },
-        "analysis_id": "sha256:97d6f724826f1b9230f56b901972df29a9a82ef79d2c297d746b140ec1622a33",
+        "analysis_id": "sha256:6c5f352fb550f01ab24a103bc711ea9cc619bc794d47e59b5ff3e6c2162a42c6",
         "input_hashes": {
           "before": "sha256:25ff0332edf6f3e8e130b2e11d8f0e68e5fadd412ff0c2747457be6ac7cfe535",
           "after": "sha256:ffa7b3ed4dff83685108d9325620329250a9e7fdac00920d794447a729c00b08"
@@ -111,7 +111,7 @@
         "top_rules": {
           "operation.operation_removed": 1
         },
-        "analysis_id": "sha256:1496d3afe4a94d43799a74d5f7eb3348eaaee7e6b29dadc2b000cb385d28963f",
+        "analysis_id": "sha256:27a3e04e6a2813d0e548273b2fbdec06e0f8109ceb8aa289ec3ae867f98016e9",
         "input_hashes": {
           "before": "sha256:a70281692bcda23f80c565c1461b8298149fcf114126f8d6ca2ecb73144cf1df",
           "after": "sha256:27ee4d1a28d8d2e50e54dbeea3aa286ffd382390f12d0d5f396db960ee187dc9"
@@ -136,7 +136,7 @@
           "non_contract": 1
         },
         "top_rules": {},
-        "analysis_id": "sha256:2371bdae6cda4d1d819041212e1932db474671359945fbc32387dfd3ada0bf47",
+        "analysis_id": "sha256:9f673a980c85f410661613c2cc1e0d5d30ee2936dcdcdc0d96f833be7b60e032",
         "input_hashes": {
           "before": "sha256:9d6f68e426e9bee790248f0ea3d9c759bf50ff166423eb0f07a6b1c66e41a9da",
           "after": "sha256:cf3ef95929111dea357658ee9aab374079b40ec515efd5d95ebf119213d0aa35"
@@ -164,7 +164,7 @@
           "response.constraint_widened": 4,
           "operation.operation_removed": 2
         },
-        "analysis_id": "sha256:dd171bb771c800372ae10190e27101c52bcdfcb20c91c562aa9280cda2927d99",
+        "analysis_id": "sha256:5d6faf2c591bba98aa8627045a9b1130050e9cc362d66acdfb03416fb4e01361",
         "input_hashes": {
           "before": "sha256:24b53d96e5b2122c5682a108ed0b32a7fc543b3cc3183e17a71f151901d38a11",
           "after": "sha256:3738a52c1c828c4a6400ed10cd7bbed16247dac736c9efb6b0537fc3e6b2ae55"
@@ -191,7 +191,7 @@
         "top_rules": {
           "document.reference_changed": 4
         },
-        "analysis_id": "sha256:7fbb550959037e995463296c179d975dbdfbc85aa2086d292611b239773615d0",
+        "analysis_id": "sha256:7665bf58e33ed4fa8a24f4e95dbb3350372b72de2fbeda9dc9643c5ea09f30ff",
         "input_hashes": {
           "before": "sha256:5c2cf0d271d5dc352a7e4b961d90391db5183119d543d360dce443959491c5db",
           "after": "sha256:1e9b76cbc16ce6f5d84b4198bc3e7e70d38a39a72cbb3a640e3442d084972ddb"
@@ -249,9 +249,9 @@
     "totals": {
       "total_changes": 319,
       "breaking": 3,
-      "potentially_breaking": 20,
+      "potentially_breaking": 18,
       "unknown": 4,
-      "compatible": 232,
+      "compatible": 228,
       "non_contract": 66
     }
   },
@@ -288,6 +288,25 @@
           "rules": [
             "security.security_requirement_added",
             "security.security_scheme_added"
+          ],
+          "limitation": false
+        },
+        "pass": true
+      },
+      {
+        "id": "discriminator-one-member-oneof-to-annotated-ref",
+        "description": "A one-member oneOf with a discriminator is replaced by a $ref to the same schema, with a sibling description.",
+        "why": "Accepted payloads are unchanged. Found by Orric on a real API (OpenAI); 0.4.0 reported the referenced properties as removed (Orric #22, regression).",
+        "expected": {
+          "verdict": "review",
+          "rules": [
+            "request.schema_change_unsupported"
+          ]
+        },
+        "got": {
+          "verdict": "review",
+          "rules": [
+            "request.schema_change_unsupported"
           ],
           "limitation": false
         },
@@ -479,6 +498,25 @@
         "pass": true
       },
       {
+        "id": "ref-with-sibling-enum-superset",
+        "description": "An inline response enum is replaced by a $ref to a shared superset enum, with a sibling description (OpenAPI 3.1).",
+        "why": "Two values are added (gif, svg): potentially breaking for exhaustive consumers. Found by Orric on a real API (OpenAI); 0.4.0 and earlier reported the enum removed and the type gone (Orric #21).",
+        "expected": {
+          "verdict": "review",
+          "rules": [
+            "response.enum_value_added"
+          ]
+        },
+        "got": {
+          "verdict": "review",
+          "rules": [
+            "response.enum_value_added"
+          ],
+          "limitation": false
+        },
+        "pass": true
+      },
+      {
         "id": "request-constraint-tightened",
         "description": "Request `qty` gains maximum: 10.",
         "why": "Callers sending larger values may now be rejected.",
@@ -616,7 +654,7 @@
         "pass": true
       }
     ],
-    "passed": 21,
-    "total": 21
+    "passed": 23,
+    "total": 23
   }
 }

@@ -96,6 +96,13 @@ Keyword effects:
 
 In 3.0 documents, boolean `exclusiveMinimum` / `exclusiveMaximum` keep their 0.1.0 meaning (a modifier on `minimum` / `maximum`).
 
+## Engine 0.3.1 (rule set 0.3.0 unchanged; D-050 round 2)
+
+Orric's 0.4.0 re-run on public APIs; no rule changed, only what the rules are applied to and how results are counted.
+
+- A `$ref` whose siblings are all annotations (`description`, `title`, `summary`, `example(s)`, `externalDocs`, `$comment`, `deprecated`, `x-*`; allowed in OpenAPI 3.1) is compared as the schema it points to. Before, it was compared as an unresolved `allOf` wrapper: an inline enum moved to `{$ref: superset enum, description}` read as "enum removed" and "type changed", and a one-member `oneOf` replaced by such a `$ref` read as its properties removed (a 0.4.0 regression). Options of a real `anyOf`/`oneOf` keep their `$ref`.
+- `summary` counts each listed change once (an introduced request enum was counted once per value).
+
 ## Rule set 0.3.0 (engine 0.3.0, D-050)
 
 Fixes from issues found by Orric on public APIs; the rules themselves are listed above.

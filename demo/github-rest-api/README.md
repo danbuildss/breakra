@@ -11,7 +11,7 @@ Paths: `/teams/{team_id}/discussions`, `/repos/{owner}/{repo}/tags/protection`, 
 
 ## Result
 
-`compatibility: "breaking"`, `verdict: "block"`, `suggested_version_bump: "major"`, `analysis_id: sha256:ac75418afca58d08f961bb2d27482769934c247e3394096e8a77bbccaf1a3477` (engine 0.3.0, rule set 0.3.0). Full output: [`response.json`](response.json).
+`compatibility: "breaking"`, `verdict: "block"`, `suggested_version_bump: "major"`, `analysis_id: sha256:0e8292dd3751e88469e0ea09f5124085193fe227fcc65d2fea0d34837dc1c6b6` (engine 0.3.1, rule set 0.3.0). Full output: [`response.json`](response.json).
 
 | Class | Count |
 |---|---|

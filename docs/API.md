@@ -1,4 +1,4 @@
-# Breakra — API Contract (engine 0.3.0, rule set 0.3.0)
+# Breakra — API Contract (engine 0.3.1, rule set 0.3.0)
 
 **Status:** **LIVE** on Bankr x402 Cloud (Phase 3, 2026-10-08): `POST https://x402.bankr.bot/0xb98f0de777eea8c481b64e33d3e0066cea38fa91/breakra-analyze` (one URL per deployment; there is no `/v1/analyze` path on Bankr). Price: $0.02 USDC on Base, paid via x402.
 
@@ -27,7 +27,7 @@ Also reachable as `POST https://breakra.dev/api/analyze`: Vercel forwards it unc
 {
   "status": "success",
   "analysis_id": "sha256:…",
-  "engine_version": "0.3.0",
+  "engine_version": "0.3.1",
   "rule_set_version": "0.3.0",
   "spec_versions": { "before": "3.0.3", "after": "3.0.3" },
   "compatibility": "potentially_breaking",
