@@ -1,0 +1,91 @@
+{
+  "description": "An inline response enum is replaced by a $ref to a shared superset enum, with a sibling description (OpenAPI 3.1).",
+  "why": "Two values are added (gif, svg): potentially breaking for exhaustive consumers. Found by Orric on a real API (OpenAI); 0.4.0 and earlier reported the enum removed and the type gone (Orric #21).",
+  "before": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "r",
+      "version": "1"
+    },
+    "paths": {
+      "/images": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "ok",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "output_format": {
+                        "type": "string",
+                        "description": "fmt",
+                        "enum": [
+                          "png",
+                          "webp",
+                          "jpeg"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "after": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "r",
+      "version": "1"
+    },
+    "paths": {
+      "/images": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "ok",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "output_format": {
+                        "$ref": "#/components/schemas/Fmt",
+                        "description": "fmt"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Fmt": {
+          "type": "string",
+          "enum": [
+            "png",
+            "webp",
+            "jpeg",
+            "gif",
+            "svg"
+          ]
+        }
+      }
+    }
+  },
+  "expect": {
+    "verdict": "review",
+    "rules": [
+      "response.enum_value_added"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 import { canonicalize, canonicalJson, sha256Hex } from "./core/canonical";
 import { type Change, classify } from "./core/classify";
 import { compareSpecs } from "./core/compare";
-import { finalizeChanges, summarize } from "./core/format";
+import { finalizeChanges, summarize, uniqueChanges } from "./core/format";
 import { HOSTED_LIMITS, type Limits } from "./core/limits";
 import {
   type AnalyzeInput,
@@ -81,8 +81,11 @@ export async function analyze(
     );
   }
 
-  const { counts, overall } = summarize(all);
-  const { changes, total, omitted } = finalizeChanges([...all]);
+  // Orric #20: count after removing exact duplicates, so the summary matches the listed changes
+  // (one enum_introduced per field used to be counted once per value).
+  const unique = uniqueChanges(all);
+  const { counts, overall } = summarize(unique);
+  const { changes, total, omitted } = finalizeChanges(unique);
   if (omitted > 0) {
     limitations.push(
       `Only the ${changes.length} most severe of ${total} changes are listed; summary counts include all of them.`,
@@ -92,7 +95,7 @@ export async function analyze(
   let impact: Impact | undefined;
   let usesPart = "";
   if (input.uses) {
-    impact = impactFor(input.uses, all, changes, operationsOf(before.spec));
+    impact = impactFor(input.uses, unique, changes, operationsOf(before.spec));
     const sorted = [...new Set(input.uses.map((u) => operationKey(u.method, u.path)))].sort();
     usesPart = `|uses:${await sha256Hex(sorted.join("\n"))}`;
   }

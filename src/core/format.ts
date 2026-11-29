@@ -42,21 +42,29 @@ function boundEvidence(v: Json | null): { value: Json | null; truncated: boolean
   return { value: `${text.slice(0, LIMITS.maxEvidenceChars)}…`, truncated: true };
 }
 
-/** Sorts deterministically, removes exact duplicates, assigns stable ids and bounds output size. */
-export function finalizeChanges(changes: Change[]): {
-  changes: OutputChange[];
-  total: number;
-  omitted: number;
-} {
+/** Sorts deterministically and removes exact duplicates (one change reported once, and counted once). */
+export function uniqueChanges(changes: Change[]): Change[] {
   const seen = new Set<string>();
   const unique: Change[] = [];
-  for (const c of changes.sort((a, b) => (sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : 0))) {
+  for (const c of [...changes].sort((a, b) =>
+    sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : 0,
+  )) {
     const key = JSON.stringify(c);
     if (!seen.has(key)) {
       seen.add(key);
       unique.push(c);
     }
   }
+  return unique;
+}
+
+/** Sorts deterministically, removes exact duplicates, assigns stable ids and bounds output size. */
+export function finalizeChanges(changes: Change[]): {
+  changes: OutputChange[];
+  total: number;
+  omitted: number;
+} {
+  const unique = uniqueChanges(changes);
   const kept = unique.slice(0, LIMITS.maxChanges);
   const out = kept.map((c, i) => {
     const before = boundEvidence(c.evidence.before);
