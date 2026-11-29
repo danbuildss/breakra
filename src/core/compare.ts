@@ -42,8 +42,10 @@ function silenced<T>(fn: () => T): T {
 export function compareSpecs(before: JsonObject, after: JsonObject): CompareResult {
   const result = silenced(() =>
     compareOpenApi(
-      inlineLeafVariantRefs(resolveAnnotatedRefs(structuredClone(before))),
-      inlineLeafVariantRefs(resolveAnnotatedRefs(structuredClone(after))),
+      ...resolveAnnotatedRefsPair(
+        inlineLeafVariantRefs(structuredClone(before)),
+        inlineLeafVariantRefs(structuredClone(after)),
+      ),
     ),
   );
   const diffs: RawDiff[] = result.diffs.map((d) => ({
@@ -126,10 +128,13 @@ const isAnnotation = (key: string): boolean => ANNOTATION_KEYWORDS.has(key) || k
  *     with the siblings on top, so documentation changes are still reported as docs-only;
  *   - otherwise: drop the annotations and keep the bare `$ref`, which api-smart-diff resolves normally
  *     (documentation-only siblings of a non-leaf reference are then not compared).
+ * Options of a real `anyOf`/`oneOf` (2+ non-null options) are left untouched: the library pairs them by `$ref`.
+ * Runs AFTER inlineLeafVariantRefs: resolving nested annotated refs first would make more union targets look like
+ * leaves, inlining them and losing the `$ref` pairing (seen on OpenAI's 33-option event union).
  * Siblings that constrain (`nullable`, `allOf`, `type`, …) are left untouched. Applied to both documents, so it
  * is symmetric. Mutates and returns the given clone.
  */
-export function resolveAnnotatedRefs(doc: JsonObject): JsonObject {
+export function resolveAnnotatedRefs(doc: JsonObject, inlineable?: Set<string>): JsonObject {
   const containsRef = (node: Json): boolean =>
     Array.isArray(node)
       ? node.some(containsRef)
@@ -147,27 +152,88 @@ export function resolveAnnotatedRefs(doc: JsonObject): JsonObject {
     }
     return node;
   };
-  const rewrite = (node: Json): Json => {
-    if (Array.isArray(node)) return node.map(rewrite);
+  const isNullSchema = (n: Json): boolean =>
+    n !== null &&
+    typeof n === "object" &&
+    !Array.isArray(n) &&
+    n.type === "null" &&
+    Object.keys(n).length === 1;
+  const isAnnotatedRef = (n: Json): n is JsonObject =>
+    n !== null &&
+    typeof n === "object" &&
+    !Array.isArray(n) &&
+    typeof n.$ref === "string" &&
+    Object.keys(n).length > 1 &&
+    Object.keys(n).every((k) => k === "$ref" || isAnnotation(k));
+  const rewrite = (node: Json, inRealUnion = false): Json => {
+    if (Array.isArray(node)) return node.map((n) => rewrite(n));
     if (node === null || typeof node !== "object") return node;
-    const keys = Object.keys(node);
-    if (
-      typeof node.$ref === "string" &&
-      keys.length > 1 &&
-      keys.every((k) => k === "$ref" || isAnnotation(k))
-    ) {
-      const ref = node.$ref;
+    if (isAnnotatedRef(node)) {
+      // Inside a real union (2+ non-null options) api-smart-diff pairs options by their $ref; inlining one would make
+      // it pair them by position instead (Orric #6). Only the nullable pattern `anyOf: [X, {type: null}]` is resolved.
+      if (inRealUnion) return node;
+      const ref = node.$ref as string;
       const siblings: JsonObject = {};
-      for (const k of keys) if (k !== "$ref") siblings[k] = node[k] as Json;
+      for (const k of Object.keys(node)) if (k !== "$ref") siblings[k] = node[k] as Json;
       const t = target(ref);
-      if (t !== undefined && t !== null && typeof t === "object" && !Array.isArray(t) && !containsRef(t)) {
+      if (
+        t !== undefined &&
+        t !== null &&
+        typeof t === "object" &&
+        !Array.isArray(t) &&
+        !containsRef(t) &&
+        (!inlineable || inlineable.has(ref))
+      ) {
         return { ...structuredClone(t), ...siblings };
       }
       return { $ref: ref };
     }
     const out: JsonObject = {};
-    for (const [k, v] of Object.entries(node)) out[k] = rewrite(v as Json);
+    for (const [k, v] of Object.entries(node)) {
+      if ((k === "anyOf" || k === "oneOf") && Array.isArray(v)) {
+        const realUnion = v.filter((o) => !isNullSchema(o as Json)).length > 1;
+        out[k] = v.map((o) => rewrite(o as Json, realUnion));
+      } else out[k] = rewrite(v as Json);
+    }
     return out;
   };
   return rewrite(doc) as JsonObject;
+}
+
+/** Local component refs of this document, split into leaves (target holds no `$ref`) and non-leaves. */
+function leafRefs(doc: JsonObject): { leaf: Set<string>; nonLeaf: Set<string> } {
+  const leaf = new Set<string>();
+  const nonLeaf = new Set<string>();
+  const containsRef = (node: Json): boolean =>
+    Array.isArray(node)
+      ? node.some(containsRef)
+      : node !== null && typeof node === "object"
+        ? typeof node.$ref === "string" || Object.values(node).some(containsRef)
+        : false;
+  const esc = (k: string) => k.replace(/~/g, "~0").replace(/\//g, "~1");
+  const components = doc.components;
+  if (components === null || typeof components !== "object" || Array.isArray(components))
+    return { leaf, nonLeaf };
+  for (const [section, entries] of Object.entries(components)) {
+    if (entries === null || typeof entries !== "object" || Array.isArray(entries)) continue;
+    for (const [name, value] of Object.entries(entries)) {
+      const pointer = `#/components/${esc(section)}/${esc(name)}`;
+      const isLeaf =
+        value !== null && typeof value === "object" && !Array.isArray(value) && !containsRef(value as Json);
+      (isLeaf ? leaf : nonLeaf).add(pointer);
+    }
+  }
+  return { leaf, nonLeaf };
+}
+
+/**
+ * resolveAnnotatedRefs on both documents with the same decision per reference: a target is inlined only if it is a
+ * leaf in every document that defines it. If it is a non-leaf in either, both sides keep the bare `$ref`, so a target
+ * that gained a nested `$ref` is still compared like for like (seen on OpenAI `ResponseUsage`).
+ */
+export function resolveAnnotatedRefsPair(before: JsonObject, after: JsonObject): [JsonObject, JsonObject] {
+  const a = leafRefs(before);
+  const b = leafRefs(after);
+  const inlineable = new Set([...a.leaf, ...b.leaf].filter((r) => !a.nonLeaf.has(r) && !b.nonLeaf.has(r)));
+  return [resolveAnnotatedRefs(before, inlineable), resolveAnnotatedRefs(after, inlineable)];
 }

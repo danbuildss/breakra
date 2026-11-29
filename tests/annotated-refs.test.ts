@@ -98,6 +98,36 @@ describe("$ref with annotation siblings (Orric #21)", () => {
   });
 });
 
+describe("options of a real union keep their $ref (Orric #6 guard)", () => {
+  it("does not inline {$ref, description} inside a oneOf with 2+ non-null options; does inside anyOf [X, null]", () => {
+    const doc = {
+      components: { schemas: { A: { type: "string" }, B: { type: "integer" } } },
+      u: {
+        oneOf: [{ $ref: "#/components/schemas/A", description: "a" }, { $ref: "#/components/schemas/B" }],
+      },
+      n: { anyOf: [{ $ref: "#/components/schemas/A", description: "a" }, { type: "null" }] },
+    } as unknown as JsonObject;
+    const out = resolveAnnotatedRefs(structuredClone(doc)) as any;
+    expect(out.u.oneOf[0]).toEqual({ $ref: "#/components/schemas/A", description: "a" });
+    expect(out.n.anyOf[0]).toEqual({ type: "string", description: "a" });
+  });
+});
+
+describe("same decision on both sides", () => {
+  it("a target that gains a nested $ref is compared like for like (no false 'properties removed')", async () => {
+    const usageBefore = { type: "object", properties: { total: { type: "integer" } } };
+    const usageAfter = { type: "object", properties: { total: { $ref: "#/components/schemas/Count" } } };
+    const r = await analyze({
+      before: resp({ $ref: "#/components/schemas/Usage", description: "u" }, { Usage: usageBefore }),
+      after: resp(
+        { $ref: "#/components/schemas/Usage", description: "u" },
+        { Usage: usageAfter, Count: { type: "integer" } },
+      ),
+    });
+    expect(r.changes.map((c) => c.rule)).not.toContain("response.property_removed");
+  });
+});
+
 describe("one-member oneOf + discriminator → $ref with description (Orric #22, regression in 0.4.0)", () => {
   it("reports no property as removed", async () => {
     const r = await analyze({
