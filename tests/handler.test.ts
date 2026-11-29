@@ -31,7 +31,7 @@ describe("handler", () => {
         "verdict",
       ].sort(),
     );
-    expect(r.json.engine_version).toBe("0.3.0");
+    expect(r.json.engine_version).toBe("0.3.1");
     expect(r.json.verdict).toBe("block");
     expect(r.json.suggested_version_bump).toBe("major");
     expect(r.json.rule_set_version).toBe("0.3.0");

@@ -472,5 +472,7 @@ Price hypothesis stays at $0.02 USDC per successful analysis (D-011). No scope e
 
 *Round 2 (owner-approved 2026-11-29: "do both"):* Orric's 0.4.0 re-run found #20 (summary counted before de-duplication), #21 (`$ref` with annotation siblings compared as an `allOf` wrapper) and #22 (a 0.4.0 regression from the same cause). Fix: `resolveAnnotatedRefs` in `compare.ts` (when every sibling of a `$ref` is an annotation: inline a leaf target with the siblings on top; otherwise keep the bare `$ref`; constraining siblings untouched), and the summary counted after de-duplication. Same pattern as PR 2: repros as curated cases, unit tests, version bump and regenerated outputs in a separate release PR. Records: `ORRIC-FIXES.md` round 2.
 
+*Release PR for round 2 (after #77):* engine 0.3.1 (rule set 0.3.0 unchanged: no classification rule changed), package 0.4.1; examples, demo (same 59 changes), partner-kit ids, site demo, demo card and benchmark (curated 23/23) regenerated. The benchmark's GitHub 18→19 categories now add up to its total (325 → 319, the #20 double count). Owner: publish npm 0.4.1, MCP Registry, tag v0.4.1, redeploy Bankr (handler 99,531 of 100,000 encoded bytes), then bump the Action default; then Orric re-runs.
+
 ## New decision template
 `D-### — Title` | Status | Date | Context | Options | Decision | Rationale | Consequences | Owner approval/evidence.

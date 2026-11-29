@@ -1,7 +1,7 @@
 {
   "status": "success",
-  "analysis_id": "sha256:83254adf239de1a53f3afbd6408648aa70f25cfe4dd5c1cb52901db8983ffecc",
-  "engine_version": "0.3.0",
+  "analysis_id": "sha256:9eb4880eedc16bf4056a1933e90488363d87b4f826470aba02ef45910db66332",
+  "engine_version": "0.3.1",
   "rule_set_version": "0.3.0",
   "spec_versions": {
     "before": "3.0.3",

@@ -24,7 +24,7 @@
 [![license](https://img.shields.io/badge/license-MIT-F4EFE1?style=flat-square&labelColor=0d0c0a)](LICENSE)
 [![price](https://img.shields.io/badge/price-%240.02%20USDC-F4EFE1?style=flat-square&labelColor=0d0c0a)](#how-payment-works)
 [![x402](https://img.shields.io/badge/x402-Base-F4EFE1?style=flat-square&labelColor=0d0c0a)](https://www.x402.org)
-[![engine](https://img.shields.io/badge/engine-0.3.0-F4EFE1?style=flat-square&labelColor=0d0c0a)](RULES.md)
+[![engine](https://img.shields.io/badge/engine-0.3.1-F4EFE1?style=flat-square&labelColor=0d0c0a)](RULES.md)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0%20%7C%203.1-F4EFE1?style=flat-square&labelColor=0d0c0a)](https://spec.openapis.org/oas/v3.0.3)
 
 </div>
@@ -65,7 +65,7 @@ npx -y breakra check old.yaml new.yaml --use "GET /orders/{id}" --fail-on review
 claude mcp add --scope user breakra -- npx -y breakra mcp                 # MCP tool: check_openapi_change
 ```
 
-Pin a version in CI or agent configs (`npx -y breakra@0.4.0 …`). From source instead: `git clone --branch v0.4.0 --depth 1 https://github.com/danbuildss/breakra && cd breakra && bun install && bun src/cli.ts check old.yaml new.yaml`.
+Pin a version in CI or agent configs (`npx -y breakra@0.4.1 …`). From source instead: `git clone --branch v0.4.1 --depth 1 https://github.com/danbuildss/breakra && cd breakra && bun install && bun src/cli.ts check old.yaml new.yaml`.
 
 Exit codes: `0` below `--fail-on` (default `block`), `1` at or above it, `2` error. `--json` prints the hosted API's exact result.
 

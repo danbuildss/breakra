@@ -19,7 +19,7 @@ comparisons to confirm.
 ## Round 2 (Orric's 0.4.0 re-verification, 2026-11-29)
 
 Orric confirmed all six fixes above on 0.4.0 (10/10 repros; Outline, Resend, OpenAI and WorkOS re-run) and found three more.
-Fixed on branch `claude/funny-fermi-mcic89-orric-round2`, unreleased (version bump and regenerated outputs go in one release PR).
+Merged in #77; ships in **npm 0.4.1** (engine 0.3.1, rule set 0.3.0 unchanged).
 
 | # | Found on | Breakra before (0.4.0) | Breakra after | Fix |
 |---|---|---|---|---|

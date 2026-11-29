@@ -13,6 +13,13 @@
 - **GitHub Actions example** (`examples/github-actions/breakra.yml`): fail a pull request when its OpenAPI contract may break callers, using the free CLI. Tested end to end in a temporary git repository (`tests/examples.test.ts`); the same file is shown on breakra.dev/integrations.
 - **Benchmark** (`benchmark/`, `bun run benchmark`): 11 real version pairs of GitHub's and Stripe's API specs plus 15 curated scenarios with expected outcomes (15/15 pass). Hand-checked findings and known limits (Stripe-scale schemas exceed the limits; position-based `oneOf` comparison can over-report) are documented.
 
+## 0.4.1 (package; engine 0.3.1, rule set 0.3.0 unchanged)
+
+- **Engine fixes from Orric, round 2** (D-050): a `$ref` with annotation siblings (e.g. `{"$ref": …, "description": …}`, allowed in OpenAPI 3.1) is compared as the schema it points to. An inline enum moved to a shared enum that adds values now reads as values added (it read as "enum removed" and "type changed"), and a one-member `oneOf` with a `discriminator` replaced by such a `$ref` no longer reports the referenced properties as removed (a regression in 0.4.0). On Orric's real comparisons: OpenAI 8 false findings → 0 on one diff; wrong enum/type findings gone and a false "now accepts only 30m/12h" corrected on another; WorkOS 3 false removals replaced by the real change.
+- `summary` counts each listed change once: categories add up to `total_changes` (an introduced request enum was counted once per value).
+- Every `analysis_id` changes (the engine version is part of it). The GitHub demo gives the same 59 changes.
+- Benchmark: 23 curated scenarios (2 new), 23/23 as expected.
+
 ## 0.4.0 (package; engine 0.3.0, rule set 0.3.0)
 
 - **Engine fixes from Orric** (D-050): an `enum` introduced on a request field is now potentially breaking (it was a false SAFE), and a whole `enum` dropped from a request is compatible (it was a false REVIEW); OpenAPI 3.1.2 is accepted. Changes inside `example` objects and `x-*` extensions are documentation only (they were unknown), and an inline enum inside `anyOf`/`oneOf` moved to a shared component is compared by its values (it read as values removed). A large `oneOf`/`anyOf` whose options are replaced between the documents (more than 24 options hosted, 64 locally) is refused in under a second with `SPEC_TOO_COMPLEX` and a hint to compare only the paths you use; WorkOS `GET /events` (138 options) took about 2 minutes. Unions that only gain or only lose options are unaffected.
