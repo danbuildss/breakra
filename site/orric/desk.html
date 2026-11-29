@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
 <title>Orric desk</title>
 <link rel="stylesheet" href="/orric/desk.css">
 <script src="/orric/desk.js" defer></script>
@@ -11,18 +12,19 @@
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <div class="brand"><span class="mark" aria-hidden="true"></span><b>Orric desk</b><span class="muted-inv">private · by Breakra</span></div>
-    <nav aria-label="Sections" class="nav" id="nav" hidden>
-      <a href="#week">This week</a><a href="#opps">Opportunities</a><a href="#counter">Counter</a><a href="#breakra">Breakra issues</a><a href="#todo">Your to-dos</a>
-    </nav>
-    <button type="button" class="btn-ghost-inv" id="signout" hidden>Sign out</button>
+    <a class="brand" href="/orric/desk"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"><span>Orric desk</span></a>
+    <div class="top-right">
+      <span class="live" id="top-status" hidden><span class="dot"></span><span id="top-status-text"></span></span>
+      <button type="button" class="btn-line" id="signout" hidden>Sign out</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section id="signin" class="signin" hidden>
-    <h1>Private. Sign in to continue.</h1>
-    <p>Paste your read-only GitHub key. Only a key with access to the private research repository can load anything; everyone else sees nothing.</p>
+    <p class="eyebrow">Private</p>
+    <h1>Sign in to the desk</h1>
+    <p class="muted">Paste your read-only GitHub key. Only a key with access to the private research repository loads anything; everyone else sees nothing.</p>
     <form id="signin-form">
       <label for="token">GitHub key (fine-grained, read-only)</label>
       <input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
@@ -30,57 +32,89 @@
       <button type="submit" class="btn">Open the desk</button>
       <p class="error" id="signin-error" role="alert"></p>
     </form>
-    <p class="small">This page stores no research data. It reads the private repo with your key, straight from GitHub, and it can't post, comment or contact anyone.</p>
+    <p class="small">The site stores no research data. This page reads the private repo with your key, straight from GitHub, and can't post, comment or contact anyone.</p>
   </section>
 
   <div id="desk" hidden>
-    <div class="head">
-      <div><div class="muted" id="when"></div><h1>This week, in one look</h1></div>
-      <div class="chips" id="status-chips"></div>
-    </div>
+    <!-- 1. Is Orric working? -->
+    <section id="status" class="status">
+      <div class="status-head"><span class="dot big" id="status-dot"></span><h1 id="status-title">Orric is running</h1></div>
+      <dl class="status-facts">
+        <div><dt>Last scan</dt><dd id="last-scan"></dd></div>
+        <div><dt>Next scan</dt><dd id="next-scan"></dd></div>
+        <div><dt>Breakra</dt><dd id="breakra-version"></dd></div>
+      </dl>
+      <p class="status-note" id="status-note" hidden></p>
+    </section>
 
-    <section id="week" class="row">
-      <div class="card grow">
-        <div class="card-head"><h2>Shiplog draft</h2><div class="chips" id="ship-chips"></div></div>
-        <div class="post" id="ship-post"></div>
-        <div class="callout" id="ship-rec"></div>
-        <div class="actions">
-          <button type="button" class="btn" id="copy-post">Copy post</button>
-          <a class="btn-ghost" id="ship-link" href="https://github.com/danbuildss/breakra-research" target="_blank" rel="noopener">Open on GitHub</a>
+    <!-- 2. This week in 3 steps -->
+    <section aria-labelledby="steps-h">
+      <h2 class="section-h" id="steps-h">This week, in 3 steps</h2>
+      <ol class="steps">
+        <li class="step"><p class="step-k">1 · Scanned</p><ul id="step-1"></ul></li>
+        <li class="step"><p class="step-k">2 · Found</p><ul id="step-2"></ul></li>
+        <li class="step"><p class="step-k">3 · Ready</p><ul id="step-3"></ul></li>
+      </ol>
+    </section>
+
+    <!-- 3. Needs you -->
+    <section aria-labelledby="needs-h">
+      <h2 class="section-h" id="needs-h">Needs you</h2>
+      <ol class="needs" id="needs"></ol>
+    </section>
+
+    <!-- Ready to post -->
+    <section id="post" aria-labelledby="post-h">
+      <div class="section-row"><h2 class="section-h" id="post-h">Ready to post</h2><span class="chip" id="post-checks"></span></div>
+      <div class="post-grid">
+        <div class="card">
+          <p class="post-text" id="post-text"></p>
+          <p class="small" id="post-meta"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="copy-post">Copy post</button>
+            <button type="button" class="btn-line" id="copy-thread">Copy thread</button>
+            <span id="image-buttons" class="actions-inline"></span>
+          </div>
         </div>
-        <details><summary>Thread</summary><ol class="thread" id="ship-thread"></ol></details>
-        <details><summary>Sources for each claim</summary><pre class="pre" id="ship-sources"></pre></details>
-        <details><summary>Full recommendation</summary><pre class="pre" id="ship-rec-full"></pre></details>
+        <div class="card verdict">
+          <p class="eyebrow">Orric says</p>
+          <p class="verdict-big" id="post-verdict"></p>
+          <p class="muted" id="post-reason"></p>
+          <details><summary>Sources for each claim</summary><pre class="pre" id="post-sources"></pre></details>
+        </div>
       </div>
-      <div class="card side">
-        <h2>Waiting on you</h2>
-        <ul class="waits" id="waits"></ul>
-        <div class="muted" id="health"></div>
+      <div id="threads" class="card threads">
+        <div class="section-row"><h3>Developer threads</h3><span class="small" id="threads-meta"></span></div>
+        <div id="thread-list"></div>
       </div>
     </section>
 
-    <section id="opps" class="card">
-      <div class="card-head"><h2>Developer opportunities</h2><div class="muted" id="opp-meta"></div></div>
-      <div class="opps" id="opp-list"></div>
-    </section>
-
-    <section id="counter">
-      <div class="card-head"><h2>Research counter</h2><div class="muted" id="counter-meta"></div></div>
-      <div class="tiles" id="tiles"></div>
-    </section>
-
-    <section class="row">
-      <div class="card grow" id="breakra">
-        <h2>Breakra issues found by Orric</h2>
-        <div class="bar" id="bar" role="img"></div>
-        <div class="legend" id="legend"></div>
-        <ul class="plain" id="top-issues"></ul>
+    <!-- What Orric found -->
+    <section id="found" aria-labelledby="found-h">
+      <h2 class="section-h" id="found-h">What Orric found</h2>
+      <div class="card">
+        <h3>API changes in the last scan</h3>
+        <div id="api-list" class="rows"></div>
       </div>
-      <div class="card side" id="todo">
-        <h2>Your to-dos</h2>
-        <ul class="todos" id="todos"></ul>
+      <div class="card">
+        <div class="section-row"><h3>Breakra itself</h3><span class="small" id="bk-meta"></span></div>
+        <div class="bar" id="bk-bar" role="img"></div>
+        <div id="bk-open" class="rows"></div>
+        <div class="actions"><button type="button" class="btn-line" id="copy-fixes">Copy fix list for the Breakra workspace</button></div>
       </div>
     </section>
+
+    <!-- Numbers -->
+    <section aria-labelledby="num-h">
+      <h2 class="section-h" id="num-h">The numbers <span class="muted">· lifetime</span></h2>
+      <div class="numbers" id="numbers"></div>
+      <p class="small" id="numbers-note"></p>
+    </section>
+
+    <footer class="how">
+      <p><b>How it works.</b> Every Monday Orric scans the APIs → checks what it found → drafts posts and replies → you approve and post. Nothing goes out without you.</p>
+      <p class="small" id="updated"></p>
+    </footer>
   </div>
   <p class="error" id="load-error" role="alert"></p>
 </main>
