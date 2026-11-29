@@ -132,7 +132,7 @@ function renderStatus(d) {
       ? "Orric is running"
       : state === "attention"
         ? "Orric needs a look"
-        : "Orric hasn't scanned in over a week";
+        : "Orric hasn't scanned in over 2 days";
   $("status-dot").className = `dot big ${state === "ok" ? "" : state}`;
   $("status-title").textContent = title;
   $("last-scan").replaceChildren(
