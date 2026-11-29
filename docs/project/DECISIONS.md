@@ -470,5 +470,7 @@ Price hypothesis stays at $0.02 USDC per successful analysis (D-011). No scope e
 
 **Then:** Orric re-runs its comparisons to confirm the fixes ("6 → 0").
 
+*Round 2 (owner-approved 2026-11-29: "do both"):* Orric's 0.4.0 re-run found #20 (summary counted before de-duplication), #21 (`$ref` with annotation siblings compared as an `allOf` wrapper) and #22 (a 0.4.0 regression from the same cause). Fix: `resolveAnnotatedRefs` in `compare.ts` (when every sibling of a `$ref` is an annotation: inline a leaf target with the siblings on top; otherwise keep the bare `$ref`; constraining siblings untouched), and the summary counted after de-duplication. Same pattern as PR 2: repros as curated cases, unit tests, version bump and regenerated outputs in a separate release PR. Records: `ORRIC-FIXES.md` round 2.
+
 ## New decision template
 `D-### — Title` | Status | Date | Context | Options | Decision | Rationale | Consequences | Owner approval/evidence.
