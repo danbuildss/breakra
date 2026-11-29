@@ -433,6 +433,8 @@ Price hypothesis stays at $0.02 USDC per successful analysis (D-011). No scope e
 
 **Consequences:** the desk's script names the private repo (`danbuildss/breakra-research`), so the repo's name is visible to anyone who opens `/orric/desk`; its contents are not. If a key leaks, deleting it on GitHub ends access, and it could only ever read that repo.
 
+*Amendment 2026-11-29 (owner-approved redesign, desk v2):* same three files, rebuilt in the site's brand (Geist from `/fonts`, `/favicon.svg`, ink/paper palette) around "Is Orric running → this week in 3 steps → needs you", plus image downloads (fetched with the same key, saved as a download, never rendered) and a copy-ready fix list. Unchanged: no data on the site, same key handling, same CSP and headers; feed links still `https://` only, and in-page jump links must be `#fragment`.
+
 ## D-049 — Local limits for the CLI, MCP server and GitHub Action
 **Status:** Accepted (owner, 2026-11-27: "approve A", after the measurements below).
 
