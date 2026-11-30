@@ -474,5 +474,47 @@ Price hypothesis stays at $0.02 USDC per successful analysis (D-011). No scope e
 
 *Release PR for round 2 (after #77):* engine 0.3.1 (rule set 0.3.0 unchanged: no classification rule changed), package 0.4.1; examples, demo (same 59 changes), partner-kit ids, site demo, demo card and benchmark (curated 23/23) regenerated. The benchmark's GitHub 18→19 categories now add up to its total (325 → 319, the #20 double count). Owner: publish npm 0.4.1, MCP Registry, tag v0.4.1, redeploy Bankr (handler 99,531 of 100,000 encoded bytes), then bump the Action default; then Orric re-runs.
 
+## D-051 — Breakra Upstream Watch: a 30-day founder-assisted pilot
+**Status:** Accepted (owner, 2026-11-30: "approve, start with D-051 and the pilot pack").
+
+**Context:**
+- The owner starts a commercial validation phase (30 Nov – 30 Dec 2026). The question: will teams that depend on
+  third-party APIs use, and pay for, a reviewed report of the public contract changes that may affect them?
+- D-040 deferred "monitoring third-party APIs" because it needs a scheduler and storage. The permanent rules say
+  "no continuous monitoring in V0" for the product.
+- Orric (D-045) already scans public API contracts daily in its private workspace.
+
+**Decision:**
+- **What it is.** Upstream Watch is a **service delivered by hand, not a product feature.**
+  - Orric's existing daily scans watch the public contracts a pilot customer names.
+  - Breakra checks each change, filtered to the customer's operations with `uses` / `--use`.
+  - The owner reviews and emails each report.
+- **What doesn't change.**
+  - `POST /v1/analyze`, the CLI, MCP server and GitHub Action stay as they are.
+  - Breakra Core stays MIT and deterministic.
+  - There's no scheduler, storage or LLM in the product.
+- **Not built during the pilot:** dashboards, accounts, subscription billing, payment collection.
+  - Pilots are free for 30 days.
+  - Any charge later needs the customer's explicit written agreement to the plan, price, start date, billing date and
+    how to cancel.
+- **Honest scope.** Only listed, supported public OpenAPI 3.0/3.1 contracts are covered.
+  - No promise of advance warning: public specs can lag behind production.
+  - Contract differences are never presented as vulnerabilities, outages or vendor bugs.
+  - Orric's research policy and outreach gate apply unchanged.
+- **Privacy.** Prospects, customers, pricing, reports and the tracker live only in the private Orric repository
+  (`danbuildss/breakra-research`, `pilot/`), never in this public repository.
+- **Outreach.** No automated or unsolicited outreach. Claude drafts; the owner approves and sends each message.
+- **Feature work** during the pilot only when it directly enables a pilot or fixes a verified blocker.
+
+**Measures:** 20 researched prospects, 5 qualified conversations, 2 active pilots, and a decision on 30 Dec. Stated
+interest, written agreement and payment are recorded separately. D-040's success test (by 2027-01-31) still stands;
+30 Dec is a checkpoint for both.
+
+**Decision rule on 30 Dec:**
+- Pilots read the reports, ask for more coverage and agree to pay → continue toward Upstream Watch as a product (a new
+  decision, which revisits the V0 monitoring rule).
+- They like the idea but don't use the reports → investigate why before building anything.
+- Little interest after relevant conversations → reduce the commercial effort; Breakra Core and Orric keep running.
+
 ## New decision template
 `D-### — Title` | Status | Date | Context | Options | Decision | Rationale | Consequences | Owner approval/evidence.
