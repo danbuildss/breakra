@@ -516,5 +516,38 @@ interest, written agreement and payment are recorded separately. D-040's success
 - They like the idea but don't use the reports → investigate why before building anything.
 - Little interest after relevant conversations → reduce the commercial effort; Breakra Core and Orric keep running.
 
+## D-052 — Website: a plain headline, real docs and Upstream Watch on the homepage
+**Status:** Accepted (owner, 2026-11-30: "approve both, build the site PR, i go with the headline, 2, yes it can appear").
+
+**Context:**
+- A review of breakra.dev against Composio, Nango and Pipedream (their homepages read on 2026-11-30; Activepieces
+  couldn't be loaded) found three gaps:
+  - the headline needs an FAQ to explain it;
+  - "Docs" pointed at the GitHub README;
+  - the menu had about 20 links.
+- Prospects for the Upstream Watch pilot (D-051) will land on the site.
+
+**Decision:**
+- **Headline** (amends D-043 for the website): "Catch breaking API changes before they break your product." It
+  replaces "The API safety layer for developers and AI agents" on the homepage, About, the footer, `llms.txt` and the
+  brand-kit descriptions. README, package, SKILL.md, server.json, the CLI usage line, the Bankr listing and the social
+  images keep D-043's wording until a separate, owner-approved update (they ship with a release or a redeploy).
+- **Menu:** Docs · Benchmark · Pricing in the header, with GitHub and one primary button, "Run a check". Everything
+  else moves to the footer, keeping its labels: Orric "private preview", Impact "research", Upstream Watch "pilot".
+- **`/docs`:** a 60-second quickstart, CLI options, verdicts, the GitHub Action, MCP, the hosted API, the result format
+  and the limits. Deeper references stay in the repo (RULES.md, docs/API.md).
+- **Homepage:** a three-step "How it works", one real catch, a "Copy prompt" box for coding agents and a closing call
+  to action. The real catch is the Box `GET /search` parameter rename, re-checked with breakra 0.4.1 and found by Orric.
+- **Upstream Watch on the public site** as a pilot:
+  - a card, a pricing card and an FAQ entry, with a "Request a pilot" email link;
+  - no prices and no form;
+  - the limits stated next to it (public specs can lag, supported contracts only, not a security scan).
+- **Accuracy fixes:**
+  - the compare page no longer calls the GitHub Action "Roadmap";
+  - the homepage says the GitHub benchmark pairs are sampled;
+  - the hero no longer shows a stale version.
+- **Not copied:** customer logos, testimonials, star counts or badges. Breakra's proof stays reproducible results and
+  open code.
+
 ## New decision template
 `D-### — Title` | Status | Date | Context | Options | Decision | Rationale | Consequences | Owner approval/evidence.

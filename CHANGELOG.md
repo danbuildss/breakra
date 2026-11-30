@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Website** (D-052): headline "Catch breaking API changes before they break your product."; a `/docs` page (quickstart, CLI, verdicts, GitHub Action, MCP, hosted API, result, limits); a short menu (Docs, Benchmark, Pricing, GitHub, Run a check); How it works; a real catch (Box `GET /search` parameter rename, re-checked with 0.4.1); a Copy-prompt box for coding agents; Upstream Watch as a free pilot (no prices, limits stated). The compare page no longer calls the GitHub Action "Roadmap"; examples and our own check use breakra-action v1.5.0.
 - **GitHub Action v1.1.0:** `fail-on` defaults to `review`, so new required fields and removed response fields fail the check; `block` keeps the old behaviour. Breakra's own check and the site use it.
 - **GitHub Action** (D-047): [`danbuildss/breakra-action`](https://github.com/danbuildss/breakra-action) `v1.0.0` on the GitHub Marketplace. One step checks every pull request that changes your OpenAPI contract, keeps one comment with each change, its reason and fix, and fails the check at `block` or `review`. Breakra's own contract check uses it; the site and examples show it.
 - **Status page** (D-046): breakra.dev/status shows the health of the hosted API, the breakra.dev forward, the website, agent files, npm package and MCP Registry entry, checked every 15 minutes by GitHub Actions (unpaid checks; results stored on a `status` branch). Also npm downloads, a "What we build" section on About, and private, cookieless Vercel Web Analytics and Speed Insights.

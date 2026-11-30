@@ -137,8 +137,26 @@ describe("website v2 homepage", () => {
 
   it("labels unbuilt products as research, and the shipped GitHub Action as live", () => {
     expect(html).not.toMatch(/GitHub Action <span class="tag">roadmap/);
-    expect(html).toContain('<a class="mi" href="/integrations#ci">');
+    expect(html).toContain('<a href="/integrations#ci">GitHub Action</a>');
     expect(html).toMatch(/Impact <span class="tag">research<\/span>/);
+    expect(read("site/compare.html")).not.toMatch(/GitHub Action<\/th><td>Roadmap/);
+  });
+
+  it("keeps the primary menu short, links real docs, and offers Upstream Watch honestly (D-052)", () => {
+    const header = html.slice(html.indexOf("<!-- header:start -->"), html.indexOf("<!-- header:end -->"));
+    const nav = header.slice(header.indexOf('<nav class="nav"'), header.indexOf("</nav>"));
+    expect([...nav.matchAll(/<a /g)].length).toBeLessThanOrEqual(4);
+    expect(header).toContain('href="/docs"');
+    expect(header).toContain("Run a check");
+    expect(html).not.toContain('github.com/danbuildss/breakra#readme">Docs');
+    const watch = html.slice(
+      html.indexOf('id="watch"'),
+      html.indexOf("</div>", html.indexOf('id="watch"')) + 400,
+    );
+    expect(watch).toContain("Pilot");
+    expect(watch).toContain("can't promise warning before every change");
+    expect(watch).toContain("not a security scan");
+    expect(html).not.toMatch(/\$49|\$199|<form\b/); // no prices or sign-up form until pilot terms are approved
   });
 });
 
