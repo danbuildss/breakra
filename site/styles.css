@@ -1125,6 +1125,15 @@ section.wrap .cols-2 + .table-wrap {
   flex: 1;
   font-size: 15px;
 }
+.copybox-text span.cb-label {
+  flex: none;
+  font-size: 13px;
+}
+@media (max-width: 520px) {
+  .copybox-text span.cb-label {
+    width: 100%;
+  }
+}
 .posts {
   margin-top: 40px;
 }
@@ -1806,4 +1815,7 @@ section.wrap .cols-2 + .table-wrap {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
+.steps + .panel {
+  margin-top: 16px;
 }

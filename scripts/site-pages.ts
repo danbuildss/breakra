@@ -14,6 +14,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 
 export const PAGES = [
+  "docs",
   "integrations",
   "benchmark",
   "security",
