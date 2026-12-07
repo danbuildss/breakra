@@ -549,5 +549,11 @@ interest, written agreement and payment are recorded separately. D-040's success
 - **Not copied:** customer logos, testimonials, star counts or badges. Breakra's proof stays reproducible results and
   open code.
 
+## Numbering note (2026-12-07)
+Two decisions were both numbered D-052 on 2026-11-30: here, *D-052 = website headline, docs and Upstream Watch on
+the site*; in the private Orric repository, *D-052 = watch first, reach out only with something real* (prospect watch).
+Both stay as recorded. From now on numbers are shared across both repositories: the next decision is **D-053**,
+whichever repository records it.
+
 ## New decision template
 `D-### — Title` | Status | Date | Context | Options | Decision | Rationale | Consequences | Owner approval/evidence.
